@@ -1,0 +1,151 @@
+import tkinter as tk
+import random
+import sys
+
+class Philia093:
+    def __init__(self):
+        self.batch_window = []
+        self.single_window = None
+
+    def show_single_tip(self):
+        self.single_window = tk.Toplevel()
+        self.single_window.title('逐火之旅行')
+
+        screen_width = self.single_window.winfo_screenwidth()
+        screen_height = self.single_window.winfo_screenheight()
+        window_width = 350
+        window_height = 120
+        x=(screen_width - window_width) // 2
+        y=(screen_height - window_height) // 2
+        self.single_window.geometry('%dx%d+%d+%d' % (window_width, window_height, x, y))
+
+        tip = "因你而在,如我所书"
+        bg = 'skyblue'
+        label = tk.Label(
+            self.single_window,
+            text=tip,
+            bg=bg,
+            font=('微软雅黑', 14),
+            wraplength=320,
+            justify=tk.CENTER,
+        )
+        label.pack(fill='both', expand=True)
+
+        self.single_window.bind('<space>',self.on_space_global)
+        self.single_window.attributes('-topmost', True)
+        self.single_window.protocol("WM_DELETE_WINDOW", self.start_batch_tips)
+        self.single_window.mainloop()
+
+    def create_batch_window(self,count):
+        if count <=0 :
+            return
+
+        window = tk.Toplevel()
+        self.batch_window.append(window)
+
+        screen_width = window.winfo_screenwidth()
+        screen_height = window.winfo_screenheight()
+        window_width = 350
+        window_height = 120
+        x=random.randrange(0,screen_width-window_width)
+        y=random.randrange(0,screen_height-window_height)
+        window.title('逐火之旅')
+        window.geometry('%dx%d+%d+%d' % (window_width, window_height, x, y))
+        tips = [
+            '从此刻起将不再有离别',
+            '[门关月]，我令游离的足迹以此同谐',
+            '[平衡月]，我让秩序成为自由的基石',
+            '[拾线月]，我吐露金丝编织纯美',
+            '[欢喜月]，我举杯将虚无驱散',
+            '[收获月]，我教愚人启蒙知识',
+            '[机缘月]，我令欢愉遍撒黎明',
+            '[纷争月]，我成为永恒巡猎的荣光',
+            '[哀悼月]，我令死亡不再是均衡的终点',
+            '[长昼月]，我让晨昏变作存护的微光',
+            '[耕耘月]，我化作不朽的脊梁',
+            '[长夜月]，我将记忆织作群星',
+            '[自由月]，我毁灭这命运的枷锁',
+            # '歌颂「公正之称」刻律德拉，您赐的下律法，仲裁善恶，让「秩序」成为自由的基石',
+            # '歌颂「黄金之茧」阿格莱雅，您吐露的金丝，编织「纯美」，令孤独的灵魂，邂逅浪漫',
+            # '歌颂「裂分之枝」阿那克萨戈拉斯，您在理性的树上，结出硕果，教我们在缺憾中，启蒙「智识',
+            # '歌颂「满溢之杯」海列屈拉，您将海洋养成甘醇，令宴会的每一次举杯，都将「虚无」驱散',
+            # '歌颂「晨昏之眼」雅辛忒丝，您撒下的彩虹，让晨曦与晚霞，都变作「存护」的微光',
+            # '歌颂「翻飞之币」赛法利娅，您的每一次旋转，映出命运的可能，令「欢愉」诡计，照亮前路黎明',
+            # '歌颂「天谴之矛」迈德漠斯，您是刺破仇恨与暴戾的纷争，是永恒「巡猎」的荣光',
+            # '歌颂「灰黯之手」遐蝶，您温柔地引渡死亡，令它不再是「均衡」的终点，而是安宁地归乡',
+            # '歌颂「磐岩之脊」丹恒，您是山脉，是「不朽」的脊梁，您沉默的身躯，便是我们跨越大地的坦途',
+            # '歌颂「永夜之帷」三月七，您为我们珍藏起岁月，将「记忆」织成繁星，绣于无垠的裙摆之上',
+            '明天见'
+        ]
+        tip = random.choice(tips)
+        bg_color = [
+            'lightpink','skyblue','lightgreen','lavender','lightyellow',
+            'plum','coral','bisque','aquamarine',
+        ]
+        bg = random.choice(bg_color)
+        tk.Label(
+            window,
+            text=tip,
+            bg=bg,
+            font=('微软雅黑', 14),
+            wraplength=320,
+            justify=tk.CENTER,
+        ).pack(fill='both', expand=True)
+        window.bind('<space>', self.on_space_global)
+        window.attributes('-topmost', True)
+        if count > 1:
+            window.after(150, self.create_batch_window, count-1)
+
+    def start_batch_tips(self):
+        if self.single_window:
+            self.single_window.destroy()
+            self.single_window = None
+
+        self.create_batch_window(100)
+
+    def on_space_global(self, event=None):
+        if self.single_window:
+            self.single_window.destroy()
+
+        for window in self.batch_window:
+            try:
+                window.destroy()
+            except:
+                pass
+
+        sys.exit()
+
+if __name__ == '__main__':
+    root = tk.Tk()
+    root.withdraw()  # 隐藏掉真正的 Tk 主窗口
+    philia093 = Philia093()
+    philia093.show_single_tip()
+    root.mainloop()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
