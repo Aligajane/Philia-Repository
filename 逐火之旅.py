@@ -1,15 +1,38 @@
 import tkinter as tk
 import random
 import sys
+import pygame  # 播放背景音乐
 
 class Philia093:
     def __init__(self):
         self.batch_window = []
         self.single_window = None
 
+        # 初始化 pygame 音频
+        pygame.mixer.init()
+        self.bgm_loaded = False
+
+    def start_bgm(self):
+        """开始循环播放背景音乐"""
+        try:
+            if not self.bgm_loaded:
+                pygame.mixer.music.load("昔涟.mp3")  #  mp3 文件
+                self.bgm_loaded = True
+            pygame.mixer.music.play(-1)  # -1 表示无限循环播放
+        except Exception as e:
+            print("背景音乐加载/播放失败：", e)
+
+    def stop_bgm(self):
+        """停止背景音乐"""
+        try:
+            pygame.mixer.music.stop()
+            pygame.mixer.quit()
+        except Exception:
+            pass
+
     def show_single_tip(self):
         self.single_window = tk.Toplevel()
-        self.single_window.title('逐火之旅行')
+        self.single_window.title('逐火之旅')
 
         screen_width = self.single_window.winfo_screenwidth()
         screen_height = self.single_window.winfo_screenheight()
@@ -104,6 +127,9 @@ class Philia093:
         self.create_batch_window(100)
 
     def on_space_global(self, event=None):
+        # 退出程序停背景音乐
+        self.stop_bgm()
+
         if self.single_window:
             self.single_window.destroy()
 
@@ -119,6 +145,7 @@ if __name__ == '__main__':
     root = tk.Tk()
     root.withdraw()  # 隐藏掉真正的 Tk 主窗口
     philia093 = Philia093()
+    philia093.start_bgm()  # 启动 GUI 的同时开始播放背景音乐
     philia093.show_single_tip()
     root.mainloop()
 
