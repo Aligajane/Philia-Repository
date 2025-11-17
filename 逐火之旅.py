@@ -1,15 +1,55 @@
 import tkinter as tk
 import random
 import sys
+import pygame  # 播放背景音乐
 
 class Philia093:
     def __init__(self):
         self.batch_window = []
         self.single_window = None
 
+        # 初始化 pygame 音频
+        pygame.mixer.init()
+        self.bgm_loaded = False
+
+        self.tip_icon_map = {
+            '从此刻起将不再有离别': 'icos/13.ico',
+            '[门关月]，我令游离的足迹以此同谐': 'icos/1.ico',
+            '[平衡月]，我让秩序成为自由的基石': 'icos/2.ico',
+            '[拾线月]，我吐露金丝编织纯美': 'icos/3.ico',
+            '[欢喜月]，我举杯将虚无驱散': 'icos/4.ico',
+            '[收获月]，我教愚人启蒙知识': 'icos/5.ico',
+            '[机缘月]，我令欢愉遍撒黎明': 'icos/6.ico',
+            '[纷争月]，我成为永恒巡猎的荣光': 'icos/7.ico',
+            '[哀悼月]，我令死亡不再是均衡的终点': 'icos/8.ico',
+            '[长昼月]，我让晨昏变作存护的微光': 'icos/9.ico',
+            '[耕耘月]，我化作不朽的脊梁': 'icos/10.ico',
+            '[长夜月]，我将记忆织作群星': 'icos/11.ico',
+            '[自由月]，我毁灭这命运的枷锁': 'icos/12.ico',
+            '明天见': 'icos/13.ico',
+        }
+
+    def start_bgm(self):
+        """开始循环播放背景音乐"""
+        try:
+            if not self.bgm_loaded:
+                pygame.mixer.music.load("昔涟.mp3")  #  mp3 文件
+                self.bgm_loaded = True
+            pygame.mixer.music.play(-1)  # -1 表示无限循环播放
+        except Exception as e:
+            print("背景音乐加载/播放失败：", e)
+
+    def stop_bgm(self):
+        """停止背景音乐"""
+        try:
+            pygame.mixer.music.stop()
+            pygame.mixer.quit()
+        except Exception:
+            pass
+
     def show_single_tip(self):
         self.single_window = tk.Toplevel()
-        self.single_window.title('逐火之旅行')
+        self.single_window.title('逐火之旅')
 
         screen_width = self.single_window.winfo_screenwidth()
         screen_height = self.single_window.winfo_screenheight()
@@ -18,6 +58,8 @@ class Philia093:
         x=(screen_width - window_width) // 2
         y=(screen_height - window_height) // 2
         self.single_window.geometry('%dx%d+%d+%d' % (window_width, window_height, x, y))
+
+        self.single_window.iconbitmap('icos/13.ico')
 
         tip = "因你而在,如我所书"
         bg = 'skyblue'
@@ -34,7 +76,7 @@ class Philia093:
         self.single_window.bind('<space>',self.on_space_global)
         self.single_window.attributes('-topmost', True)
         self.single_window.protocol("WM_DELETE_WINDOW", self.start_batch_tips)
-        self.single_window.mainloop()
+
 
     def create_batch_window(self,count):
         if count <=0 :
@@ -78,6 +120,14 @@ class Philia093:
             '明天见'
         ]
         tip = random.choice(tips)
+
+        icon_path = self.tip_icon_map.get(tip)
+        if icon_path:
+            try:
+                window.iconbitmap(icon_path)
+            except Exception as e:
+                print("设置图标失败：", e)
+
         bg_color = [
             'lightpink','skyblue','lightgreen','lavender','lightyellow',
             'plum','coral','bisque','aquamarine',
@@ -104,6 +154,9 @@ class Philia093:
         self.create_batch_window(100)
 
     def on_space_global(self, event=None):
+        # 退出程序停背景音乐
+        self.stop_bgm()
+
         if self.single_window:
             self.single_window.destroy()
 
@@ -119,6 +172,7 @@ if __name__ == '__main__':
     root = tk.Tk()
     root.withdraw()  # 隐藏掉真正的 Tk 主窗口
     philia093 = Philia093()
+    philia093.start_bgm()  # 启动 GUI 的同时开始播放背景音乐
     philia093.show_single_tip()
     root.mainloop()
 
