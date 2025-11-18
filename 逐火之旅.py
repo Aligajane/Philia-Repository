@@ -16,21 +16,45 @@ class Philia093:
             '从此刻起将不再有离别': 'icos/13.ico',
             '[门关月]，我令游离的足迹以此同谐': 'icos/1.ico',
             '[平衡月]，我让秩序成为自由的基石': 'icos/2.ico',
-            '[拾线月]，我吐露金丝编织纯美': 'icos/3.ico',
+            '[长夜月]，我将记忆织作群星': 'icos/3.ico',
+            '[耕耘月]，我化作不朽的脊梁': 'icos/5.ico',
             '[欢喜月]，我举杯将虚无驱散': 'icos/4.ico',
-            '[收获月]，我教愚人启蒙知识': 'icos/5.ico',
-            '[机缘月]，我令欢愉遍撒黎明': 'icos/6.ico',
-            '[纷争月]，我成为永恒巡猎的荣光': 'icos/7.ico',
-            '[哀悼月]，我令死亡不再是均衡的终点': 'icos/8.ico',
-            '[长昼月]，我让晨昏变作存护的微光': 'icos/9.ico',
-            '[耕耘月]，我化作不朽的脊梁': 'icos/10.ico',
-            '[长夜月]，我将记忆织作群星': 'icos/11.ico',
-            '[自由月]，我毁灭这命运的枷锁': 'icos/12.ico',
+            '[长昼月]，我让晨昏变作存护的微光': 'icos/6.ico',
+            '[自由月]，我毁灭这命运的枷锁': 'icos/7.ico',
+            '[收获月]，我教愚人启蒙知识': 'icos/8.ico',
+            '[拾线月]，我吐露金丝编织纯美': 'icos/9.ico',
+            '[纷争月]，我成为永恒巡猎的荣光': 'icos/10.ico',
+            '[哀悼月]，我令死亡不再是均衡的终点': 'icos/11.ico',
+            '[机缘月]，我令欢愉遍撒黎明': 'icos/12.ico',
             '明天见': 'icos/13.ico',
         }
 
+        self.tip_bg_map = {
+            '从此刻起将不再有离别': 'bgs/13.png',
+            '[门关月]，我令游离的足迹以此同谐': 'bgs/1.png',
+            '[平衡月]，我让秩序成为自由的基石': 'bgs/2.png',
+            '[长夜月]，我将记忆织作群星': 'bgs/3.png',
+            '[耕耘月]，我化作不朽的脊梁': 'bgs/4.png',
+            '[欢喜月]，我举杯将虚无驱散': 'bgs/5.png',
+            '[长昼月]，我让晨昏变作存护的微光': 'bgs/6.png',
+            '[自由月]，我毁灭这命运的枷锁': 'bgs/7.png',
+            '[收获月]，我教愚人启蒙知识': 'bgs/8.png',
+            '[拾线月]，我吐露金丝编织纯美': 'bgs/9.png',
+            '[纷争月]，我成为永恒巡猎的荣光': 'bgs/10.png',
+            '[哀悼月]，我令死亡不再是均衡的终点': 'bgs/11.png',
+            '[机缘月]，我令欢愉遍撒黎明': 'bgs/12.png',
+            '明天见': 'bgs/13.png',
+        }
+
+        self.tip_bg_images = {}
+        for tip, path in self.tip_bg_map.items():
+            try:
+                self.tip_bg_images[tip] = tk.PhotoImage(file=path)
+            except Exception as e:
+                print(f"加载背景图片失败：{path} -> {e}")
+                self.tip_bg_images[tip] = None
+
     def start_bgm(self):
-        """开始循环播放背景音乐"""
         try:
             if not self.bgm_loaded:
                 pygame.mixer.music.load("昔涟.mp3")  #  mp3 文件
@@ -128,19 +152,22 @@ class Philia093:
             except Exception as e:
                 print("设置图标失败：", e)
 
-        bg_color = [
-            'lightpink','skyblue','lightgreen','lavender','lightyellow',
-            'plum','coral','bisque','aquamarine',
-        ]
-        bg = random.choice(bg_color)
-        tk.Label(
+        # bg_color = [
+        #     'lightpink','skyblue','lightgreen','lavender','lightyellow',
+        #     'plum','coral','bisque','aquamarine',
+        # ]
+        bg_img = self.tip_bg_images.get(tip)
+
+        label = tk.Label(
             window,
             text=tip,
-            bg=bg,
+            image=bg_img,
+            compound='center',
+            fg='white',
             font=('微软雅黑', 14),
-            wraplength=320,
-            justify=tk.CENTER,
-        ).pack(fill='both', expand=True)
+        )
+        label.pack(fill='both', expand=True)
+
         window.bind('<space>', self.on_space_global)
         window.attributes('-topmost', True)
         if count > 1:
@@ -151,7 +178,7 @@ class Philia093:
             self.single_window.destroy()
             self.single_window = None
 
-        self.create_batch_window(100)
+        self.create_batch_window(150)
 
     def on_space_global(self, event=None):
         # 退出程序停背景音乐
